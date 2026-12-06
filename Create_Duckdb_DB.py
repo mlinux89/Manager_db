@@ -36,7 +36,7 @@ class DB_Create:
         else:
             try:
                 with dbcon(database=database_current, config=dbconfig) as connection_manager:
-                    print(f"New DB created succefully on this path {database_current}💥✅")
+                    print(f"New DB created successfully on this path {database_current}💥✅")
 
             except Exception as e:
                 print(f"There's issue please check it:- {e}")
