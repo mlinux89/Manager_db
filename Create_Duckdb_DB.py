@@ -1,12 +1,10 @@
-dbconfig: dict = {
-    "access_mode": "READ_WRITE",  # access mode to db (READ_WRITE" / READ_ONLY)
-    "allocator_background_threads": "true",  # run background tasks to free memory as much as db can
-    "arrow_output_version": "1.5",  # latest version of UTF8 and fast (1.0 for old utf8 and 1.5 for utf8view)
-    "TimeZone": "Asia/Riyadh",  # change timezone
-    "parquet_metadata_cache": "true",  # use cache into RAM to load it faster to db
-    "preserve_insertion_order": "false",  # insert data to database without order for fast performance
-}
+from msgspec import json
 
+with open(file=r".\Duckdb_config\Read_Write.txt",mode="r",encoding="utf-8", closefd=True) as config_file:
+    dbconfig:dict = json.Decoder(config_file.read().strip().replace("\n","").replace('"',"").replace("'",""))
+
+
+print(dbconfig)
 from dataclasses import dataclass
 from os import path as ospath
 from pathlib import Path as pathone
