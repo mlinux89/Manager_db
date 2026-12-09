@@ -5,7 +5,6 @@ DBType: tuple[str, ...] = ("DUCKDB", "MSSQL", "SQLITE", "MYSQL", "POSTGRESQL")
 
 @dataclass(slots=True, frozen=True)
 class DatabaseManager:
-    databasename: str
     servername: str | None = None
     tablename: str | None = None
     sqlcomand: str | None = None
@@ -18,7 +17,6 @@ class DatabaseManager:
                 whichdb: int = int(input(f"Choose which db you need\n\n{listdb}\n\n"))
                 if -1 < (whichdb - 1) < len(DBType):
                     print(f"You've chosen {DBType[whichdb - 1]} Bro 🤙\n")
-                    databasename: str = DBType[whichdb - 1]
                     return whichdb - 1
 
                 else:
@@ -45,6 +43,7 @@ class DatabaseManager:
                     if int(action.isdigit()) == 1:
                         from Create_Duckdb_DB import DB_Create
                         DB_Create.create_thedb()
+                        break
 
                     else:
                         print(
