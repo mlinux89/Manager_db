@@ -1,6 +1,7 @@
 from dataclasses import dataclass
+from typing import Final
 
-DBType: tuple[str, ...] = ("DUCKDB", "MSSQL", "SQLITE", "MYSQL", "POSTGRESQL")
+DBType: Final[tuple[str, ...]] = ("DUCKDB", "MSSQL", "SQLITE", "MYSQL", "POSTGRESQL")
 
 
 @dataclass(slots=True, frozen=True)
@@ -31,33 +32,33 @@ class DatabaseManager:
 
     @staticmethod
     def choose_action() -> None:
-        if DatabaseManager.choose_db() != 0:
-            print("only DUCKDB Supported right now, rest are coming soon don't worry")
+        if DatabaseManager.choose_db() != 0: print("only DUCKDB Supported right now, rest are coming soon don't worry")
         else:
-            try:
-                while True:
-                    action: str = input(
-                        "Choose the Action:-\n1. Create New Database\n2. Create New Table\n3. Delete Current Table\n4. Delete whole contents in table without remove table\n5. execute SQL Command\n\n"
-                    )
-
-                    if int(action.isdigit()) == 1:
-                        from Create_Duckdb_DB import DB_Create
-                        DB_Create.create_thedb()
-                        break
-
-                    else:
-                        print(
-                            f"Only Numbers in Above list supported ({action}) not allowed MF 💢😠❌ Focus again"
+            while True:
+                try:
+                    
+                        action: str = input(
+                            "Choose the Action:-\n1. Create New Database\n2. Create New Table\n3. Delete Current Table\n4. Delete whole contents in table without remove table\n5. execute SQL Command\n\n"
                         )
 
-            except ValueError as e:
-                print(
-                    f"Only Numbers in Above list supported ({e.__str__()[e.__str__().find(':') + 3 : -1]}) not allowed MF 💢😠❌ Focus again"
-                )
+                        if action.isdigit() and int(action) == 1:
+                            from Create_Duckdb_DB import DB_Create
+                            DB_Create.create_thedb()
+                            break
+
+                        else:
+                            print(
+                                f"Only Numbers in Above list supported ({action}) not allowed MF 💢😠❌ Focus again"
+                            )
+
+                except ValueError as e:
+                    print(
+                        f"Only Numbers in Above list supported ({e.__str__()[e.__str__().find(':') + 3 : -1]}) not allowed MF 💢😠❌ Focus again"
+                    )
 
     @staticmethod
     def run_script() -> None:
         pass
 
-
-DatabaseManager.choose_action()
+if __name__ == "__main__":
+    DatabaseManager.choose_action()

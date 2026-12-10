@@ -1,6 +1,8 @@
+{
 "access_mode": "READ_WRITE",
 "allocator_background_threads": "true",
 "arrow_output_version": "1.5",
 "TimeZone": "Asia/Riyadh",
 "parquet_metadata_cache": "true",
-"preserve_insertion_order": "false",
+"preserve_insertion_order": "false"
+}

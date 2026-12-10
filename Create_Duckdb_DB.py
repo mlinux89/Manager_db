@@ -1,17 +1,17 @@
-from msgspec import json
-
-with open(file=r".\Duckdb_config\Read_Write.txt",mode="r",encoding="utf-8", closefd=True) as config_file:
-    dbconfig:dict = json.Decoder(config_file.read().strip().replace("\n","").replace('"',"").replace("'",""))
-
-
-print(dbconfig)
-from dataclasses import dataclass
-from os import path as ospath
+import json
 from pathlib import Path as pathone
 from sys import exit as sysexit
+from typing import Final
 
+def_ext:Final[str] = ".duckdb"
+
+try: dbconfig:Final[dict[str,str]] = json.loads((pathone(__file__).resolve().parent / "Duckdb_config" / "Read_Write.json").read_bytes())
+except:
+    print(fr"The config file for duckdb doesn't exist azhole 🙁 please add it this Path {pathone(__file__).resolve().parent / "Duckdb_config" / "Read_Write.json"}")
+    sysexit(1)
+
+from dataclasses import dataclass
 from duckdb import connect as dbcon
-
 
 @dataclass(slots=True, frozen=True)
 class DB_Create:
@@ -24,10 +24,14 @@ class DB_Create:
         dbname: str = input("Write Database Name, only english charachters:-\t").replace('"', "").strip()
         targetpath: str = input("Write full target that will placed on it:-\n").replace('"', "").strip()
 
-        database_current: str = fr"{pathone(targetpath) / dbname}.duckdb"
-        if ospath.exists(database_current):
-            print("Already exist asshole if continue will to delete cuurent one😰❌")
-            sysexit()
+        try: database_current: str = fr"{pathone(targetpath) / dbname}.duckdb"
+        except: 
+            print("Wrong file Name/Path Name")
+            sysexit(1)
+
+        if pathone(database_current).exists():
+            print("Already exist azhole if continue will to delete cuurent one😰❌")
+            sysexit(1)
 
         else:
             try:
